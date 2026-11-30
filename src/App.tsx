@@ -7,6 +7,7 @@ import { Reveal, StaggerGroup, staggerItem } from "@/components/Reveal";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { AiConnection } from "@/components/AiConnection";
+import { Security } from "@/components/Security";
 
 const CAL_URL = "https://cal.com/vincent-dompeyre/rdv-de-decouverte";
 
@@ -68,11 +69,12 @@ function Header() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
         </a>
-        <nav className="hidden md:flex items-center gap-10 text-sm text-secondary/80">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-10 text-sm text-secondary/80">
           <a href="#resultats" className="hover:text-primary transition-colors">Résultats</a>
           <a href="#enjeux" className="hover:text-primary transition-colors">Enjeux</a>
           <a href="#methode" className="hover:text-primary transition-colors">Méthode</a>
           <a href="#ia" className="hover:text-primary transition-colors">IA</a>
+          <a href="#securite" className="hover:text-primary transition-colors">Sécurité</a>
           <a href="#qui" className="hover:text-primary transition-colors">À propos</a>
         </nav>
         <a
@@ -496,6 +498,7 @@ export default function App() {
         <Process />
         <DemoVideo />
         <AiConnection />
+        <Security />
         <About />
         <FinalCTA />
       </main>

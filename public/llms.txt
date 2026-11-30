@@ -6,4 +6,4 @@ D120 est un logiciel de gestion et de pilotage opérationnel et financier conçu
 
 ## Pages
 
-- [Accueil](/): Présentation de D120, résultats constatés, calculateur de gain (France et Suisse), enjeux des studios, connexion à l'IA via MCP (en préparation : Claude, ChatGPT, Mistral) et prise de rendez-vous.
+- [Accueil](/): Présentation de D120, résultats constatés, calculateur de gain (France et Suisse), enjeux des studios, connexion à l'IA via MCP (en préparation : Claude, ChatGPT, Mistral) sécurité (données hébergées en France chez des hébergeurs certifiés SOC 2 Type II et ISO 27001) et prise de rendez-vous.
