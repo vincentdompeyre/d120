@@ -305,24 +305,25 @@ const steps: Step[] = [
     n: "01",
     title: "Audit",
     price: "4 000 € HT",
-    body: "Plusieurs ateliers sur site pour cartographier vos process et vos données business, créer une architecture système, et dessiner une expérience utilisateur.",
+    body: "Plusieurs ateliers sur site pour cartographier vos process et vos données business, repérer où vos projets perdent de la marge et du temps, dessiner l'outil qui y répond, et chiffrer le gain attendu.",
     items: [
       "Interviews de la direction et des utilisateurs principaux (admins, chargés de production, etc.)",
       "Architecture du système (diagramme ERD)",
       "Workflows principaux (diagrammes swimlanes)",
       "Design de l'expérience utilisateur via des maquettes",
+      "Chiffrage du ROI attendu (gain de marge brute et temps libéré), calculé sur vos propres chiffres",
     ],
     note: "2 versions de chaque livrable, pour intégrer vos retours.",
   },
   {
     n: "02",
     title: "Co-construction",
-    body: "Nous développons avec vous, par itérations courtes, uniquement les modules dont votre équipe a besoin. Vous validez à chaque étape — pas de développement figé sur un cahier des charges qui aura changé six mois plus tard.",
+    body: "Nous développons avec vous, par itérations courtes, uniquement les modules qui comptent pour votre marge et votre temps. Vous validez à chaque étape — pas de développement figé sur un cahier des charges qui aura changé six mois plus tard.",
   },
   {
     n: "03",
     title: "Déploiement & formation",
-    body: "Mise en production progressive, formation de vos équipes, et ajustements pendant les premières semaines d'usage réel — jusqu'à ce que l'outil colle vraiment à votre façon de travailler.",
+    body: "Mise en production progressive, formation de vos équipes, et ajustements pendant les premières semaines d'usage réel — jusqu'à ce que l'outil colle à votre façon de travailler et que les gains se lisent dans vos chiffres.",
   },
 ];
 
@@ -333,7 +334,7 @@ function Process() {
         <Reveal className="max-w-2xl mb-20">
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Méthode</div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Comment nous construisons votre ERP.
+            Trois étapes pour un ERP qui rapporte de la marge.
           </h2>
         </Reveal>
 
@@ -416,15 +417,15 @@ function About() {
         <div className="grid md:grid-cols-12 gap-12">
           <Reveal className="md:col-span-4">
             <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">À propos</div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">Qui est D120</h2>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">Une méthode au service de votre marge.</h2>
           </Reveal>
           <div className="md:col-span-8 md:pt-2">
             <StaggerGroup className="space-y-6 text-lg text-secondary/80 leading-relaxed font-normal" stagger={0.15}>
               <motion.p variants={staggerItem}>
-                Vincent a un TDAH. Depuis toujours, il ne supporte pas l'information éparpillée. Ingénieur de formation, commercial pendant 6 ans, il a développé par nécessité une obsession : <span className="text-secondary font-normal">centraliser, structurer, rendre lisible ce qui ne l'est pas.</span>
+                Ingénieur de formation, commercial pendant 6 ans, Vincent a un TDAH : il ne supporte pas l'information éparpillée. Il en a fait une méthode, <span className="text-secondary font-normal">centraliser, structurer, rendre lisible ce qui ne l'est pas.</span>
               </motion.p>
               <motion.p variants={staggerItem}>
-                En découvrant la production audiovisuelle, il a trouvé son terrain : un secteur exigeant, en pleine mutation avec l'IA, et encore très dépendant d'Excel pour piloter des projets complexes.
+                Il l'a appliquée à la production audiovisuelle, un secteur exigeant, en pleine mutation avec l'IA, et encore très dépendant d'Excel pour piloter des projets complexes. Chez Anatole Studio, le résultat est mesuré : <span className="text-secondary font-normal">5 à 10&nbsp;% de marge brute gagnés sur l'année, et 1h30 gagnée chaque jour par chargé de production.</span>
               </motion.p>
               <motion.p variants={staggerItem}>
                 D120 est né de cette rencontre, entre une méthode et un métier qui en avait besoin.
