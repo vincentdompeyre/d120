@@ -110,8 +110,8 @@ function Hero() {
             transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.05] text-secondary"
           >
-            D120 : le pilotage opérationnel et financier conçu pour les{" "}
-            <span className="text-primary">studios de production audiovisuelle</span>.
+            Gagnez <span className="text-primary">5&nbsp;à&nbsp;10&nbsp;% de marge brute</span> dans votre studio
+            de production audiovisuelle.
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -119,7 +119,7 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 text-lg md:text-xl text-secondary/70 max-w-2xl leading-relaxed font-medium"
           >
-            Nous co-construisons avec vous un ERP sur-mesure, adapté à vos process et à votre équipe.
+            Nous co-construisons avec vous le pilotage opérationnel et financier de votre studio : la marge de chaque projet, visible en temps réel. Résultat constaté chez Anatole Studio.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -235,18 +235,18 @@ function Results() {
 const pains = [
   {
     n: "01",
-    title: "La planification de vos productions mobilise vos chargés de prod. Au détriment du pilotage.",
-    body: "Nous centralisons la vision de vos ressources : intervenants humains, studios, matériels — pour que votre équipe arbitre vite, sans aller-retour. Vous maximisez l'occupation de vos studios, et donc votre chiffre d'affaires.",
+    title: "Vos chargés de prod passent leurs journées à planifier, au lieu de piloter.",
+    body: "Nous centralisons la vision de vos ressources : intervenants humains, studios, matériels — pour que votre équipe arbitre vite, sans aller-retour. Chez Anatole, cela représente 1h30 gagnée chaque jour par chargé de production. Vous maximisez l'occupation de vos studios, et donc votre chiffre d'affaires.",
   },
   {
     n: "02",
-    title: "Vous savez que certains projets vous coûtent plus qu'ils ne rapportent. Mais vous ne savez pas lesquels.",
-    body: "Nous calculons la marge de chaque projet en temps réel — coûts RH, rémunérations externes, coûts fixes, dépenses IA. Vous pilotez chaque projet individuellement, et votre business globalement, pour augmenter votre marge.",
+    title: "Certains projets vous coûtent plus qu'ils ne rapportent. Vous ne savez pas lesquels.",
+    body: "Nous calculons la marge de chaque projet en temps réel — coûts RH, rémunérations externes, coûts fixes, dépenses IA — et nous la recalculons à chaque dépense. Vous corrigez la dérive pendant le projet, pas au bilan de fin d'année : chez Anatole, cela représente 5 à 10 % de marge brute gagnés sur l'année.",
   },
   {
     n: "03",
-    title: "Vos outils existants fonctionnent, mais ne communiquent pas entre eux.",
-    body: "Votre nouvel ERP devient la source de vérité — il est connecté à vos calendriers, votre CRM, vos outils RH. Vous évitez la double saisie et les erreurs.",
+    title: "Vos outils fonctionnent, mais ne se parlent pas.",
+    body: "Votre nouvel ERP devient la source de vérité — il est connecté à vos calendriers, votre CRM, vos outils RH. Vous évitez la double saisie et les erreurs, et chaque chiffre du pilotage s'appuie sur la même donnée.",
   },
 ];
 
@@ -257,7 +257,7 @@ function Pains() {
         <Reveal className="max-w-2xl mb-20">
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Les enjeux</div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Trois angles morts qui freinent les studios aujourd'hui.
+            Trois angles morts qui coûtent de la marge aux studios.
           </h2>
         </Reveal>
 
