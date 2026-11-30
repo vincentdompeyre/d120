@@ -238,13 +238,13 @@ function Results() {
 const pains = [
   {
     n: "01",
-    title: "Vos chargés de prod passent leurs journées à planifier, au lieu de piloter.",
-    body: "Nous centralisons la vision de vos ressources : intervenants humains, studios, matériels — pour que votre équipe arbitre vite, sans aller-retour. Chez Anatole, cela représente 1h30 gagnée chaque jour par chargé de production. Vous maximisez l'occupation de vos studios, et donc votre chiffre d'affaires.",
+    title: "Certains projets vous coûtent plus qu'ils ne rapportent. Vous ne savez pas lesquels.",
+    body: "Nous calculons la marge de chaque projet en temps réel — coûts RH, rémunérations externes, coûts fixes, dépenses IA — et nous la recalculons à chaque dépense. Vous corrigez la dérive pendant le projet, pas au bilan de fin d'année : chez Anatole, cela représente 5 à 10 % de marge brute gagnés sur l'année.",
   },
   {
     n: "02",
-    title: "Certains projets vous coûtent plus qu'ils ne rapportent. Vous ne savez pas lesquels.",
-    body: "Nous calculons la marge de chaque projet en temps réel — coûts RH, rémunérations externes, coûts fixes, dépenses IA — et nous la recalculons à chaque dépense. Vous corrigez la dérive pendant le projet, pas au bilan de fin d'année : chez Anatole, cela représente 5 à 10 % de marge brute gagnés sur l'année.",
+    title: "Vos chargés de prod passent leurs journées à planifier, au lieu de piloter.",
+    body: "Nous centralisons la vision de vos ressources : intervenants humains, studios, matériels — pour que votre équipe arbitre vite, sans aller-retour. Chez Anatole, cela représente 1h30 gagnée chaque jour par chargé de production. Vous maximisez l'occupation de vos studios, et donc votre chiffre d'affaires.",
   },
   {
     n: "03",
