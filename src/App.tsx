@@ -5,6 +5,7 @@ import clientLogo from "@/assets/client-logo.png";
 import vincent from "@/assets/vincent.jpg";
 import { Reveal, StaggerGroup, staggerItem } from "@/components/Reveal";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
+import { RoiCalculator } from "@/components/RoiCalculator";
 
 const CAL_URL = "https://cal.com/vincent-dompeyre/rdv-de-decouverte";
 
@@ -67,6 +68,7 @@ function Header() {
           />
         </a>
         <nav className="hidden md:flex items-center gap-10 text-sm text-secondary/80">
+          <a href="#resultats" className="hover:text-primary transition-colors">Résultats</a>
           <a href="#enjeux" className="hover:text-primary transition-colors">Enjeux</a>
           <a href="#methode" className="hover:text-primary transition-colors">Méthode</a>
           <a href="#vision" className="hover:text-primary transition-colors">Vision</a>
@@ -169,6 +171,63 @@ function Proof() {
           />
         </div>
       </Reveal>
+    </section>
+  );
+}
+
+function Results() {
+  return (
+    <section id="resultats" className="py-20 lg:py-28 overflow-hidden">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
+        <Reveal className="max-w-2xl mb-14">
+          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">
+            Résultats constatés
+          </div>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
+            Ce que D120 change, chiffres à l'appui.
+          </h2>
+        </Reveal>
+
+        <StaggerGroup className="grid md:grid-cols-2 gap-6" stagger={0.15}>
+          <motion.div
+            variants={staggerItem}
+            className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
+          >
+            <div className="font-display text-5xl lg:text-6xl font-medium text-primary leading-none">
+              <AnimatedNumber value={5} /> à <AnimatedNumber value={10} />&nbsp;%
+            </div>
+            <p className="mt-5 text-lg md:text-xl text-secondary/75 leading-snug font-medium">
+              de marge brute gagnés sur l'année.
+            </p>
+          </motion.div>
+          <motion.div
+            variants={staggerItem}
+            className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
+          >
+            <div className="font-display text-5xl lg:text-6xl font-medium text-primary leading-none">
+              1h30
+            </div>
+            <p className="mt-5 text-lg md:text-xl text-secondary/75 leading-snug font-medium">
+              gagnées chaque jour par chargé de production.
+            </p>
+          </motion.div>
+        </StaggerGroup>
+
+        <Reveal className="mt-14 lg:mt-20">
+          <figure className="max-w-4xl">
+            <blockquote className="font-display text-2xl md:text-3xl lg:text-4xl font-light leading-snug text-secondary">
+              «&nbsp;On gagne entre 5 et 10&nbsp;% de marge brute sur l'année. C'est l'effet compteur.&nbsp;»
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-4 text-base text-secondary/75">
+              <span className="h-px w-10 bg-primary shrink-0" />
+              <span>
+                <span className="font-medium text-secondary">Vincent Veyrié</span>, directeur général,
+                Anatole Studio
+              </span>
+            </figcaption>
+          </figure>
+        </Reveal>
+      </div>
     </section>
   );
 }
@@ -454,6 +513,8 @@ export default function App() {
       <main>
         <Hero />
         <Proof />
+        <Results />
+        <RoiCalculator ctaHref={CAL_URL} />
         <Pains />
         <Process />
         <DemoVideo />
