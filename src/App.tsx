@@ -6,6 +6,7 @@ import vincent from "@/assets/vincent.jpg";
 import { Reveal, StaggerGroup, staggerItem } from "@/components/Reveal";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { RoiCalculator } from "@/components/RoiCalculator";
+import { AiConnection } from "@/components/AiConnection";
 
 const CAL_URL = "https://cal.com/vincent-dompeyre/rdv-de-decouverte";
 
@@ -71,7 +72,7 @@ function Header() {
           <a href="#resultats" className="hover:text-primary transition-colors">Résultats</a>
           <a href="#enjeux" className="hover:text-primary transition-colors">Enjeux</a>
           <a href="#methode" className="hover:text-primary transition-colors">Méthode</a>
-          <a href="#vision" className="hover:text-primary transition-colors">Vision</a>
+          <a href="#ia" className="hover:text-primary transition-colors">IA</a>
           <a href="#qui" className="hover:text-primary transition-colors">À propos</a>
         </nav>
         <a
@@ -406,30 +407,6 @@ function Process() {
   );
 }
 
-function Vision() {
-  return (
-    <section id="vision" className="relative py-20 lg:py-28 bg-secondary text-background overflow-hidden">
-      <motion.div
-        aria-hidden
-        className="absolute -right-24 top-1/2 -translate-y-1/2 w-[28rem] h-[28rem] rounded-full bg-primary/20 blur-3xl pointer-events-none"
-        animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
-        <Reveal className="max-w-3xl">
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-8 font-bold">Vision</div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight text-background">
-            Une production assistée par l'IA.
-          </h2>
-          <p className="mt-10 text-lg md:text-xl text-background/75 leading-relaxed font-normal">
-            L'IA peut transformer votre manière de chiffrer un projet. D120 prépare dès aujourd'hui les outils qui permettront demain de lire un brief client, estimer les dépenses, et préparer le projet pour votre validation.
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 function About() {
   return (
     <section id="qui" className="py-20 lg:py-28 overflow-hidden">
@@ -518,7 +495,7 @@ export default function App() {
         <Pains />
         <Process />
         <DemoVideo />
-        <Vision />
+        <AiConnection />
         <About />
         <FinalCTA />
       </main>
