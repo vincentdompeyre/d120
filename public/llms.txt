@@ -6,4 +6,4 @@ D120 est un logiciel de gestion et de pilotage opérationnel et financier conçu
 
 ## Pages
 
-- [Accueil](/): Présentation de D120, résultats constatés, calculateur de gain, enjeux des studios, vision et prise de rendez-vous.
+- [Accueil](/): Présentation de D120, résultats constatés, calculateur de gain (France et Suisse), enjeux des studios, vision et prise de rendez-vous.

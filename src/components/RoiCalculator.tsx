@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import {
+  PAYS,
   ROI,
   arrondir,
-  formatEuros,
+  formatMontant,
   formatNombre,
   gainMarge,
   gainTemps,
+  type Pays,
 } from "@/lib/roi";
 
 const clamp = (valeur: number, min: number, max: number) => Math.min(max, Math.max(min, valeur));
@@ -18,7 +20,7 @@ const lire = (saisie: string) => {
 };
 
 const champ =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 pr-14 text-lg text-secondary transition-shadow focus:outline-none focus:ring-2 focus:ring-primary/40";
+  "w-full rounded-xl border border-border bg-background px-4 py-3 pr-20 text-lg text-secondary transition-shadow focus:outline-none focus:ring-2 focus:ring-primary/40";
 
 function Champ({
   id,
@@ -63,16 +65,25 @@ function Champ({
 }
 
 export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
-  const [ca, setCa] = useState(String(ROI.caParDefautMEuros));
+  const [pays, setPays] = useState<Pays>("FR");
+  const [ca, setCa] = useState(String(ROI.caParDefautM));
   const [nbChargesDeProd, setNbChargesDeProd] = useState(String(ROI.chargesDeProdParDefaut));
-  const [salaire, setSalaire] = useState(String(ROI.salaireBrutParDefaut));
+  const [salaire, setSalaire] = useState(String(PAYS.FR.salaireBrutParDefaut));
 
-  const caMEuros = clamp(lire(ca), 0, 500);
+  const hypotheses = PAYS[pays];
+
+  // Changer de pays remet le salaire brut moyen à la valeur par défaut de ce pays.
+  const changerPays = (nouveau: Pays) => {
+    setPays(nouveau);
+    setSalaire(String(PAYS[nouveau].salaireBrutParDefaut));
+  };
+
+  const caM = clamp(lire(ca), 0, 500);
   const personnes = clamp(Math.round(lire(nbChargesDeProd)), 0, 200);
   const salaireBrut = clamp(lire(salaire), 0, 300000);
 
-  const marge = gainMarge(caMEuros * 1_000_000);
-  const temps = gainTemps(personnes, salaireBrut);
+  const marge = gainMarge(caM * 1_000_000);
+  const temps = gainTemps(personnes, salaireBrut, pays);
   const postes = Math.round(temps.postes * 10) / 10;
 
   return (
@@ -93,10 +104,38 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
 
         <Reveal className="grid lg:grid-cols-12 gap-6 lg:gap-8">
           <div className="lg:col-span-5 lg:self-start rounded-2xl border border-border/60 bg-background p-6 lg:p-8 shadow-xl space-y-6">
+            <div>
+              <div id="roi-pays-label" className="block text-sm font-medium text-secondary mb-2">
+                Pays
+              </div>
+              <div
+                role="group"
+                aria-labelledby="roi-pays-label"
+                className="inline-flex rounded-full border border-border bg-background p-1"
+              >
+                {(["FR", "CH"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    aria-pressed={pays === code}
+                    aria-label={PAYS[code].nom}
+                    title={PAYS[code].nom}
+                    onClick={() => changerPays(code)}
+                    className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                      pays === code
+                        ? "bg-primary text-primary-foreground"
+                        : "text-secondary/70 hover:text-primary"
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+            </div>
             <Champ
               id="roi-ca"
               label="Chiffre d'affaires annuel"
-              unite="M€"
+              unite={hypotheses.deviseCA}
               value={ca}
               onChange={setCa}
               max={500}
@@ -108,7 +147,7 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
               min={0.5}
               max={20}
               step={0.1}
-              value={clamp(caMEuros, 0.5, 20)}
+              value={clamp(caM, 0.5, 20)}
               onChange={(e) => setCa(e.target.value)}
               className="w-full accent-primary -mt-3"
             />
@@ -128,7 +167,7 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                 <Champ
                   id="roi-salaire"
                   label="Salaire brut annuel moyen"
-                  unite="€"
+                  unite={hypotheses.devise}
                   value={salaire}
                   onChange={setSalaire}
                   max={300000}
@@ -137,7 +176,19 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                 <ul className="list-disc pl-5 space-y-1 leading-relaxed">
                   <li>Gain de marge brute : 5 à 10 % du chiffre d'affaires.</li>
                   <li>Temps gagné : 1h30 par jour et par personne, sur 220 jours travaillés.</li>
-                  <li>Coût employeur : salaire brut × {String(ROI.coefficientCoutEmployeur).replace(".", ",")}, sur {formatNombre(ROI.heuresAnnuelles)} h par an.</li>
+                  <li>
+                    Coût employeur : salaire brut × {String(hypotheses.coefficientCoutEmployeur).replace(".", ",")}
+                    {pays === "CH"
+                      ? " (AVS/AI/APG, assurance-chômage, allocations familiales, accidents, prévoyance professionnelle)"
+                      : ""}
+                    , sur {formatNombre(hypotheses.heuresAnnuelles)} h par an.
+                  </li>
+                  {pays === "CH" && (
+                    <li>
+                      Salaire par défaut : médiane suisse, 7 024 CHF par mois en 2024 (OFS), soit 84 288 CHF
+                      par an.
+                    </li>
+                  )}
                 </ul>
               </div>
             </details>
@@ -149,11 +200,15 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                 Gain de marge brute estimé
               </div>
               <div className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl font-medium text-secondary leading-tight">
-                {caMEuros > 0 ? (
+                {caM > 0 ? (
                   <>
-                    {formatEuros(arrondir(marge.min, 1000))}
+                    {formatMontant(arrondir(marge.min, 1000), pays)}
                     <span className="text-secondary/50"> à </span>
-                    <span className="text-primary">{formatEuros(arrondir(marge.max, 1000))}</span>
+                    <span className="text-primary">
+                      {pays === "CH"
+                        ? formatNombre(arrondir(marge.max, 1000))
+                        : formatMontant(arrondir(marge.max, 1000), pays)}
+                    </span>
                   </>
                 ) : (
                   "—"
@@ -169,7 +224,7 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                 Temps libéré chez vos chargés de production
               </div>
               <div className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl font-medium text-secondary leading-tight">
-                {personnes > 0 ? <>≈ {formatEuros(arrondir(temps.euros, 100))}</> : "—"}
+                {personnes > 0 ? <>≈ {formatMontant(arrondir(temps.montant, 100), pays)}</> : "—"}
               </div>
               <p className="mt-3 text-secondary/70 leading-relaxed">
                 {personnes > 0 ? (
@@ -187,6 +242,8 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
               Estimation indicative, fondée sur les résultats constatés chez Anatole Studio, client
               pilote de D120. Elle n'a pas de valeur contractuelle : vos gains réels dépendent de votre
               organisation.
+              {pays === "CH" &&
+                " Les gains de marge et de temps ont été constatés en France ; seuls les salaires et les charges sont adaptés à la Suisse. À valider pour votre studio."}
             </p>
             <div>
               <a
